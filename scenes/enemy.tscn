@@ -1,0 +1,74 @@
+[gd_scene format=3 uid="uid://br6652pmmhhsr"]
+
+[ext_resource type="Texture2D" uid="uid://d2813kj8vif1r" path="res://assets/Sprites/Slime.png" id="1_7p1mj"]
+[ext_resource type="Script" uid="uid://dmups870kpmuv" path="res://scripts/enemy.gd" id="1_md0e3"]
+[ext_resource type="Texture2D" uid="uid://dxk5yxb2e4bla" path="res://assets/Sprites/altSlime.png" id="3_4ra3w"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_md0e3"]
+atlas = ExtResource("1_7p1mj")
+region = Rect2(0, 40, 33, 20)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_4ra3w"]
+atlas = ExtResource("1_7p1mj")
+region = Rect2(0, 20, 33, 20)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_5uy6h"]
+atlas = ExtResource("1_7p1mj")
+region = Rect2(0, 0, 33, 20)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_l6i05"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_md0e3")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_4ra3w")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_5uy6h")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_4ra3w")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_md0e3")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 7.0
+}]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_ddity"]
+radius = 19.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ddity"]
+bg_color = Color(2.4546682e-06, 0.7219555, 0.29425964, 1)
+
+[node name="Enemy" type="CharacterBody2D" unique_id=278191030]
+collision_layer = 2
+script = ExtResource("1_md0e3")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1564140353]
+position = Vector2(5, -10)
+sprite_frames = SubResource("SpriteFrames_l6i05")
+autoplay = "default"
+frame_progress = 0.13917293
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1822287201]
+position = Vector2(0, -10)
+shape = SubResource("CircleShape2D_ddity")
+
+[node name="HealthBar" type="ProgressBar" parent="." unique_id=1611976520]
+offset_left = -11.0
+offset_top = -22.0
+offset_right = 11.0
+offset_bottom = -18.0
+theme_override_styles/fill = SubResource("StyleBoxFlat_ddity")
+value = 100.0
+show_percentage = false
+
+[node name="HitSprite" type="Sprite2D" parent="." unique_id=1498889392]
+visible = false
+position = Vector2(0, -8)
+texture = ExtResource("3_4ra3w")
