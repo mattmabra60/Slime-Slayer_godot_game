@@ -7,6 +7,7 @@
 [ext_resource type="Texture2D" uid="uid://bvlij7wekip4m" path="res://assets/Sprites/Terrain.png" id="4_fc0e3"]
 [ext_resource type="Script" uid="uid://bhagrm3nqc31y" path="res://scripts/spawner.gd" id="5_ryrav"]
 [ext_resource type="PackedScene" uid="uid://br6652pmmhhsr" path="res://scenes/enemy.tscn" id="6_eow3j"]
+[ext_resource type="PackedScene" uid="uid://dwmfqcnc8asws" path="res://scenes/music_player.tscn" id="8_j5wjh"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_fc0e3"]
 texture = ExtResource("4_fc0e3")
@@ -623,5 +624,7 @@ horizontal_alignment = 1
 layout_mode = 2
 text = "Press R to Respawn"
 horizontal_alignment = 1
+
+[node name="Music Player" parent="." unique_id=1315087591 instance=ExtResource("8_j5wjh")]
 
 [connection signal="timeout" from="spawner/Timer" to="spawner" method="_on_timer_timeout"]

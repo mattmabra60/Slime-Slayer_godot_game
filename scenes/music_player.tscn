@@ -1,0 +1,9 @@
+[gd_scene format=3 uid="uid://dwmfqcnc8asws"]
+
+[ext_resource type="AudioStream" uid="uid://kaddr0uhp7d3" path="res://assets/Slime_slayer_theme.wav" id="1_jxdhu"]
+
+[node name="Music Player" type="Node" unique_id=1315087591]
+
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="." unique_id=819152763]
+stream = ExtResource("1_jxdhu")
+autoplay = true
